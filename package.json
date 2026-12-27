@@ -1,0 +1,21 @@
+{
+  "name": "photo-layout-studio",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "dev": "next dev",
+    "build": "next build",
+    "start": "next start",
+    "postinstall": "node scripts/copy-ai.mjs"
+  },
+  "dependencies": {
+    "@mediapipe/selfie_segmentation": "^0.1.1675465747",
+    "docx": "8.5.0",
+    "jspdf": "^4.0.0",
+    "jszip": "3.10.1",
+    "next": "^15.5.9",
+    "pdfjs-dist": "3.11.174",
+    "react": "^19.2.1",
+    "react-dom": "^19.2.1"
+  }
+}
