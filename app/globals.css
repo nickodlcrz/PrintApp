@@ -2565,3 +2565,30 @@ button:not(.empty):not(.tab-btn):not(.p):not(.blue):hover:not(:disabled),
 [hidden] {
   display: none !important;
 }
+
+/* Fix: the sidebar is a scrolling flex column, so keep children (the tabs) from being squashed */
+.sidebar > * { flex-shrink: 0; }
+
+/* Popups: animate both opening and closing */
+.modal-backdrop, .modal-card, .suggest-panel {
+  transition: opacity .22s ease, translate .32s cubic-bezier(.2,.9,.3,1.2), scale .32s cubic-bezier(.2,.9,.3,1.2), display .32s allow-discrete;
+}
+.modal-backdrop, .modal-card { animation: none; }
+.modal-backdrop[hidden] { opacity: 0; }
+.modal-backdrop[hidden] .modal-card { opacity: 0; translate: 0 24px; scale: .95; }
+.suggest-panel[hidden], .suggest-panel:empty { opacity: 0; translate: 24px 0; }
+@starting-style {
+  .modal-backdrop:not([hidden]), .suggest-panel:not([hidden]) { opacity: 0; }
+  .modal-backdrop:not([hidden]) .modal-card { opacity: 0; translate: 0 24px; scale: .95; }
+  .suggest-panel:not([hidden]) { translate: 24px 0; }
+}
+
+/* Sidebar entrance and collapsible sections */
+@keyframes sidebarIn { from { opacity: 0; translate: -18px 0; } }
+.sidebar { animation: sidebarIn .35s var(--ease); }
+:root { interpolate-size: allow-keywords; }
+details::details-content { block-size: 0; overflow: clip; transition: block-size .28s var(--ease), content-visibility .28s allow-discrete; }
+details[open]::details-content { block-size: auto; }
+
+/* Press feedback on buttons */
+button:not(:disabled):active { scale: .96; }
