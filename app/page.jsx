@@ -496,6 +496,41 @@ export default function Page() {
                 <button id="rates-save" className="blue sm" type="button" style={{ flex: 1 }}>Save prices</button>
                 <button id="cfg-reset" className="sm" type="button">Reset defaults</button>
               </div>
+              <div className="rate-group" style={{ marginTop: '12px' }}>
+                <h4>Add or delete custom prices</h4>
+                <div className="grid-2">
+                  <label>
+                    Item name
+                    <input type="text" id="pr-name" placeholder="e.g. Rush Scan" />
+                  </label>
+                  <label>
+                    Price (₱)
+                    <input type="number" id="pr-price" defaultValue="20" min="0" step="1" />
+                  </label>
+                </div>
+                <div className="grid-2">
+                  <label>
+                    Category
+                    <select id="pr-cat" defaultValue="Custom">
+                      <option value="Document Print">Document Print</option>
+                      <option value="Photocopy">Photocopy</option>
+                      <option value="Scan">Scan</option>
+                      <option value="Photo Paper">Photo Paper</option>
+                      <option value="ID Package">ID Package</option>
+                      <option value="Sticker / Lamination">Sticker / Lamination</option>
+                      <option value="Custom">Custom</option>
+                    </select>
+                  </label>
+                  <label>
+                    Unit
+                    <input type="text" id="pr-unit" defaultValue="piece" placeholder="piece / sheet" />
+                  </label>
+                </div>
+                <button id="pr-add" className="p sm" type="button" style={{ marginTop: '8px', width: '100%' }}>
+                  + Add price item
+                </button>
+                <div id="pr-list" style={{ marginTop: '6px' }}></div>
+              </div>
             </details>
 
             <details className="section-card">
@@ -614,6 +649,9 @@ export default function Page() {
           <div className="modal-body" id="pl-body" style={{ alignItems: 'stretch' }}></div>
         </div>
       </div>
+
+      {/* Smart Suggestions Right-Side Panel */}
+      <aside className="suggest-panel" id="suggest-panel" aria-live="polite" aria-label="Smart suggestions"></aside>
 
       {/* Drag & Drop Overlay */}
       <div className="drag-overlay" id="drag-overlay" hidden>

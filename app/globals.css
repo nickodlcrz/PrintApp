@@ -238,13 +238,24 @@ input[type="number"] {
 }
 
 .num-stepper.in-unit input[type="number"] {
-  padding-right: 32px;
+  padding-right: 6px;
   text-align: left;
   padding-left: 10px;
 }
 
-.unit-input .num-stepper .unit-tag {
-  right: 36px;
+.num-stepper .unit-tag {
+  position: static !important;
+  right: auto !important;
+  display: inline-flex;
+  align-items: center;
+  padding: 0 7px;
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--mute);
+  background: transparent;
+  pointer-events: none;
+  text-transform: lowercase;
+  flex-shrink: 0;
 }
 
 /* Custom themed select arrow */
@@ -1188,24 +1199,31 @@ button.sm, .btn.sm {
 }
 
 .doc-controls {
+  grid-column: 1 / -1;
   display: flex;
   flex-wrap: wrap;
-  gap: 6px;
+  gap: 8px;
   align-items: center;
   width: 100%;
   min-width: 0;
   max-width: 100%;
+  padding-top: 8px;
+  border-top: 1px solid var(--line);
 }
 
 .doc-controls select {
-  flex: 1 1 130px;
+  flex: 1 1 150px;
   width: auto;
-  min-width: 0;
+  min-width: 120px;
   max-width: 100%;
   min-height: 36px;
   margin: 0;
-  padding: 4px 8px;
+  padding: 4px 32px 4px 10px;
   font-size: 12.5px;
+}
+
+.doc-controls .stepper {
+  flex: 0 0 auto;
 }
 
 .doc-controls button,
@@ -1213,7 +1231,120 @@ button.sm, .btn.sm {
   flex: 0 1 auto;
   min-width: 0;
   max-width: 100%;
+  min-height: 36px;
   white-space: nowrap;
+}
+
+/* Right-side Smart Suggestions Panel (never blocks middle of screen) */
+.suggest-panel {
+  position: fixed;
+  top: 76px;
+  right: 16px;
+  width: min(330px, calc(100vw - 32px));
+  max-height: calc(100dvh - 110px);
+  overflow-y: auto;
+  z-index: 60;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  pointer-events: none;
+}
+
+.suggest-card {
+  pointer-events: auto;
+  background: color-mix(in srgb, var(--panel) 96%, transparent);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border: 1px solid var(--blue);
+  border-left: 4px solid var(--blue);
+  border-radius: var(--radius-md);
+  padding: 13px 14px;
+  box-shadow: var(--shadow-lg);
+  animation: springPop 0.32s var(--ease);
+}
+
+.suggest-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 6px;
+}
+
+.suggest-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 10.5px;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--blue);
+  background: var(--blue-soft);
+  padding: 2px 8px;
+  border-radius: var(--radius-pill);
+}
+
+.suggest-card p {
+  margin: 0 0 10px;
+  font-size: 12.5px;
+  line-height: 1.45;
+  color: var(--ink);
+}
+
+.suggest-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.suggest-actions button {
+  flex: 1 1 auto;
+  min-height: 34px;
+  font-size: 12px;
+  padding: 5px 10px;
+}
+
+@media (max-width: 960px) {
+  .suggest-panel {
+    top: auto;
+    right: 12px;
+    left: 12px;
+    bottom: calc(74px + env(safe-area-inset-bottom, 0px));
+    width: auto;
+    max-height: 46dvh;
+  }
+}
+
+/* Custom price rows in Visual Rate Editor */
+.custom-rate-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 7px 10px;
+  background: var(--panel-2);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-xs);
+  margin-top: 6px;
+}
+
+.custom-rate-row > div {
+  min-width: 0;
+  flex: 1;
+}
+
+.custom-rate-row strong {
+  display: block;
+  font-size: 12.5px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.custom-rate-row small {
+  color: var(--mute);
+  font-size: 11px;
 }
 
 .config-editor {
