@@ -2215,6 +2215,229 @@ button svg, .btn svg {
   }
 }
 
+/* ============================================================
+   iOS Liquid Glass Layer (Light & Dark Adaptive, 60fps GPU)
+   ============================================================ */
+:root {
+  --glass-bg: rgba(255, 255, 255, 0.56);
+  --glass-bg-hover: rgba(255, 255, 255, 0.74);
+  --glass-bg-strong: rgba(255, 255, 255, 0.76);
+  --glass-border: rgba(255, 255, 255, 0.65);
+  --glass-edge: rgba(15, 23, 42, 0.09);
+  --glass-specular: inset 0 1px 0 rgba(255, 255, 255, 0.85), inset 0 -1px 0 rgba(15, 23, 42, 0.04);
+  --glass-shadow: 0 8px 32px rgba(15, 23, 42, 0.09), 0 1px 2px rgba(15, 23, 42, 0.05);
+  --glass-blur: blur(18px) saturate(165%);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --glass-bg: rgba(30, 38, 54, 0.48);
+    --glass-bg-hover: rgba(44, 54, 76, 0.62);
+    --glass-bg-strong: rgba(21, 26, 36, 0.74);
+    --glass-border: rgba(255, 255, 255, 0.14);
+    --glass-edge: rgba(255, 255, 255, 0.08);
+    --glass-specular: inset 0 1px 0 rgba(255, 255, 255, 0.2), inset 0 -1px 0 rgba(0, 0, 0, 0.25);
+    --glass-shadow: 0 10px 36px rgba(0, 0, 0, 0.42), 0 1px 2px rgba(0, 0, 0, 0.25);
+  }
+}
+
+:root[data-theme="dark"] {
+  --glass-bg: rgba(30, 38, 54, 0.48);
+  --glass-bg-hover: rgba(44, 54, 76, 0.62);
+  --glass-bg-strong: rgba(21, 26, 36, 0.74);
+  --glass-border: rgba(255, 255, 255, 0.14);
+  --glass-edge: rgba(255, 255, 255, 0.08);
+  --glass-specular: inset 0 1px 0 rgba(255, 255, 255, 0.2), inset 0 -1px 0 rgba(0, 0, 0, 0.25);
+  --glass-shadow: 0 10px 36px rgba(0, 0, 0, 0.42), 0 1px 2px rgba(0, 0, 0, 0.25);
+}
+
+/* Liquid Glass subtle ambient backdrop glow on stage */
+.stage {
+  background:
+    radial-gradient(640px 420px at 82% 8%, rgba(59, 130, 246, 0.09), transparent 65%),
+    radial-gradient(520px 360px at 14% 72%, rgba(99, 102, 241, 0.07), transparent 65%),
+    radial-gradient(color-mix(in srgb, var(--line-strong) 45%, transparent) 1px, transparent 1px) 0 0 / 22px 22px,
+    var(--bg-stage);
+}
+
+/* Liquid Glass Header, Tabs & Floating Bars */
+.app-header {
+  background: var(--glass-bg-strong);
+  backdrop-filter: var(--glass-blur);
+  -webkit-backdrop-filter: var(--glass-blur);
+  border-bottom: 1px solid var(--glass-edge);
+  box-shadow: inset 0 -1px 0 rgba(255, 255, 255, 0.08);
+}
+
+.tabs {
+  background: var(--glass-bg);
+  backdrop-filter: var(--glass-blur);
+  -webkit-backdrop-filter: var(--glass-blur);
+  border: 1px solid var(--glass-border);
+  box-shadow: var(--glass-specular);
+  border-radius: 14px;
+}
+
+.tab-btn.active {
+  background: var(--glass-bg-strong) !important;
+  border: 1px solid var(--glass-border) !important;
+  box-shadow: var(--glass-specular), 0 4px 12px rgba(15, 23, 42, 0.08) !important;
+}
+
+.summary-card,
+.mobile-bar,
+.suggest-card,
+.modal-card {
+  background: var(--glass-bg-strong);
+  backdrop-filter: var(--glass-blur);
+  -webkit-backdrop-filter: var(--glass-blur);
+  border: 1px solid var(--glass-border);
+  box-shadow: var(--glass-specular), var(--glass-shadow);
+}
+
+.suggest-card {
+  border-left: 4px solid var(--blue);
+}
+
+.modal-head,
+.modal-foot {
+  background: var(--glass-bg);
+  backdrop-filter: var(--glass-blur);
+  -webkit-backdrop-filter: var(--glass-blur);
+}
+
+/* Liquid Glass Cards & Dropzones */
+.doc-card,
+.price-card,
+.quick-print-zone,
+details.section-card[open] {
+  background: var(--glass-bg-strong);
+  backdrop-filter: blur(14px) saturate(145%);
+  -webkit-backdrop-filter: blur(14px) saturate(145%);
+  border: 1px solid var(--glass-border);
+  box-shadow: var(--glass-specular), var(--shadow-sm);
+}
+
+.doc-card:hover,
+.price-card:hover,
+.quick-print-zone:hover {
+  box-shadow: var(--glass-specular), var(--shadow-md);
+}
+
+/* Liquid Glass Buttons (translucent pill sheen + specular top highlight) */
+button,
+.btn {
+  background: var(--glass-bg);
+  backdrop-filter: blur(12px) saturate(150%);
+  -webkit-backdrop-filter: blur(12px) saturate(150%);
+  border: 1px solid var(--glass-border);
+  box-shadow: var(--glass-specular), 0 2px 8px rgba(15, 23, 42, 0.06);
+  border-radius: 12px;
+  transition: transform 0.2s var(--spring), background 0.2s var(--ease), box-shadow 0.2s var(--ease), border-color 0.2s var(--ease), filter 0.2s var(--ease);
+}
+
+button:hover:not(:disabled),
+.btn:hover {
+  background: var(--glass-bg-hover);
+  border-color: color-mix(in srgb, var(--blue) 35%, var(--glass-border));
+  box-shadow: var(--glass-specular), 0 6px 18px rgba(15, 23, 42, 0.12);
+  transform: translateY(-1.5px);
+}
+
+button:active:not(:disabled),
+.btn:active {
+  transform: scale(0.96);
+  box-shadow: inset 0 1px 4px rgba(15, 23, 42, 0.15);
+}
+
+button.icon-only {
+  border-radius: 999px;
+}
+
+/* Primary Tinted Liquid Glass Buttons */
+button.p,
+.btn.p {
+  background: linear-gradient(180deg, color-mix(in srgb, var(--acc) 90%, #fff 14%), var(--acc));
+  border-color: color-mix(in srgb, var(--acc) 70%, #fff 25%);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.35), 0 6px 20px rgba(15, 23, 42, 0.22);
+}
+
+button.blue,
+.btn.blue {
+  background: linear-gradient(180deg, rgba(59, 130, 246, 0.92), rgba(37, 99, 235, 0.95));
+  border-color: rgba(147, 197, 253, 0.55);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.42), 0 6px 20px rgba(37, 99, 235, 0.32);
+}
+
+button.blue:hover:not(:disabled),
+.btn.blue:hover {
+  filter: brightness(1.06);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.5), 0 8px 26px rgba(37, 99, 235, 0.42);
+}
+
+/* Keep stepper internal buttons flat & seamless inside their glass pill */
+.num-stepper,
+.stepper {
+  background: var(--glass-bg);
+  backdrop-filter: blur(10px) saturate(140%);
+  -webkit-backdrop-filter: blur(10px) saturate(140%);
+  border: 1px solid var(--glass-border);
+  box-shadow: var(--glass-specular);
+  border-radius: 10px;
+}
+
+.num-stepper .ns-btn,
+.stepper button {
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+  box-shadow: none !important;
+  border-radius: 0 !important;
+}
+
+/* Liquid Glass Chips & Toasts */
+.chip {
+  background: var(--glass-bg);
+  backdrop-filter: blur(10px) saturate(150%);
+  -webkit-backdrop-filter: blur(10px) saturate(150%);
+  border: 1px solid var(--glass-border);
+  box-shadow: var(--glass-specular);
+}
+
+.chip.blue {
+  background: color-mix(in srgb, var(--blue) 18%, transparent);
+  border-color: rgba(59, 130, 246, 0.3);
+}
+
+.chip.green {
+  background: color-mix(in srgb, var(--green) 18%, transparent);
+  border-color: rgba(16, 185, 129, 0.3);
+}
+
+.chip.amber {
+  background: color-mix(in srgb, var(--amber) 18%, transparent);
+  border-color: rgba(245, 158, 11, 0.3);
+}
+
+.chip.red {
+  background: color-mix(in srgb, var(--red) 18%, transparent);
+  border-color: rgba(239, 68, 68, 0.3);
+}
+
+.toast {
+  background: color-mix(in srgb, var(--ink) 84%, transparent);
+  backdrop-filter: blur(16px) saturate(160%);
+  -webkit-backdrop-filter: blur(16px) saturate(160%);
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.2), var(--shadow-lg);
+}
+
+.dpad button {
+  background: var(--glass-bg-strong);
+  border: 1px solid var(--glass-border);
+  box-shadow: var(--glass-specular), 0 2px 8px rgba(15, 23, 42, 0.08);
+  border-radius: 12px;
+}
+
 /* Reduced Motion Accessibility */
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after {
