@@ -12,7 +12,7 @@ export default function Page() {
   return (
     <>
       <div className="studio-shell">
-        {/* Sidebar Controls */}
+        {/* Pinned Sidebar Controls */}
         <aside className="sidebar" aria-label="Studio controls">
           <header className="app-header">
             <div className="brand-logo" aria-hidden="true">
@@ -25,22 +25,27 @@ export default function Page() {
             </div>
             <div className="brand-title">
               <h1>Photo Layout Studio</h1>
-              <span>ID Photos · Docs · PH 2026 Rates</span>
+              <span>Print · Scan · Photocopy · Laminate</span>
             </div>
-            <button id="theme" className="icon-btn" style={{ marginLeft: 'auto' }} type="button">
-              Dark
+            <button id="theme" className="icon-only" style={{ marginLeft: 'auto' }} type="button" aria-label="Toggle theme" title="Toggle theme">
+              <svg id="theme-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+                <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z" />
+              </svg>
             </button>
           </header>
 
           {/* Workspace Tabs */}
           <nav className="tabs" role="tablist" aria-label="Workspace sections">
             <button className="tab-btn active" role="tab" aria-selected="true" data-tab="photos" type="button">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="m21 15-5-5L5 21"/></svg>
               Photos <span className="tab-badge" id="badge-photos" hidden>0</span>
             </button>
             <button className="tab-btn" role="tab" aria-selected="false" data-tab="docs" type="button">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/></svg>
               Docs <span className="tab-badge" id="badge-docs" hidden>0</span>
             </button>
             <button className="tab-btn" role="tab" aria-selected="false" data-tab="rates" type="button">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><path d="M4 2v20l2-1 2 1 2-1 2 1 2-1 2 1 2-1 2 1V2l-2 1-2-1-2 1-2-1-2 1-2-1-2 1Z"/><path d="M8 7h8M8 11h8M8 15h5"/></svg>
               Receipt
             </button>
           </nav>
@@ -48,29 +53,94 @@ export default function Page() {
           {/* TAB 1: PHOTOS */}
           <div className="tab-panel" id="panel-photos" role="tabpanel">
             <div className="dropzone" id="photo-drop" role="button" tabIndex={0}>
-              <strong>Add ID or layout photos</strong>
-              <span>Tap to browse, drag &amp; drop, or paste</span>
+              <strong>Add multiple ID or layout photos</strong>
+              <span>Different people can each have their own template &amp; qty</span>
             </div>
             <input type="file" id="file" accept="image/*" multiple hidden />
             <div className="row" style={{ gap: '6px' }}>
-              <button className="p" id="add" style={{ flex: 1 }} type="button">Add photos</button>
-              <button id="cam" type="button">Camera</button>
+              <button className="p" id="add" style={{ flex: 1 }} type="button">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2"><path d="M12 5v14M5 12h14"/></svg>
+                Add photos
+              </button>
+              <button id="cam" type="button" className="icon-only" title="Take photo with camera" aria-label="Camera">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/></svg>
+              </button>
+              <button id="undo" type="button" className="icon-only" title="Undo (Ctrl+Z)" aria-label="Undo">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><path d="M3 7v6h6"/><path d="M21 17a9 9 0 0 0-9-9 9 9 0 0 0-6 2.3L3 13"/></svg>
+              </button>
+              <button id="redo" type="button" className="icon-only" title="Redo (Ctrl+Y)" aria-label="Redo">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><path d="M21 7v6h-6"/><path d="M3 17a9 9 0 0 1 9-9 9 9 0 0 1 6 2.3L21 13"/></svg>
+              </button>
             </div>
             <input type="file" id="camf" accept="image/*" capture="user" hidden />
 
             <div id="tray" aria-label="Uploaded photos"></div>
 
-            {/* AI Photo Editor */}
+            {/* Selected Photo Editor (Per-photo Template, Qty, Arrow Pad, AI Background) */}
             <div id="editor" hidden>
               <details className="section-card" open>
-                <summary>Edit photo &amp; AI background</summary>
+                <summary>Selected photo &amp; position</summary>
+
+                <div className="grid-2">
+                  <label>
+                    Template for this photo
+                    <select id="ptpl"></select>
+                  </label>
+                  <label>
+                    Quantity (this photo)
+                    <input type="number" id="pqty" defaultValue="0" min="0" max="200" title="0 = use global layout qty" />
+                  </label>
+                </div>
+                <p style={{ fontSize: '11px', color: 'var(--mute)', margin: '4px 0 0' }}>
+                  Tip: Set individual templates &amp; quantities per person to mix them on one sheet! (0 = auto)
+                </p>
+
+                {/* Arrow Position Pad (replaces canvas dragging on mobile/desktop) */}
+                <label style={{ marginTop: '10px' }}>Move photo position (arrows)</label>
+                <div className="dpad-wrap">
+                  <div className="dpad" role="group" aria-label="Position arrows">
+                    <button type="button" className="empty" tabIndex={-1}></button>
+                    <button type="button" id="mv-up" title="Move up" aria-label="Move up">
+                      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4"><path d="m18 15-6-6-6 6"/></svg>
+                    </button>
+                    <button type="button" className="empty" tabIndex={-1}></button>
+                    <button type="button" id="mv-left" title="Move left" aria-label="Move left">
+                      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4"><path d="m15 18-6-6 6-6"/></svg>
+                    </button>
+                    <button type="button" id="mv-center" title="Center photo" aria-label="Center photo">
+                      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><circle cx="12" cy="12" r="3"/><path d="M12 2v4M12 18v4M2 12h4M18 12h4"/></svg>
+                    </button>
+                    <button type="button" id="mv-right" title="Move right" aria-label="Move right">
+                      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4"><path d="m9 18 6-6-6-6"/></svg>
+                    </button>
+                    <button type="button" className="empty" tabIndex={-1}></button>
+                    <button type="button" id="mv-down" title="Move down" aria-label="Move down">
+                      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4"><path d="m6 9 6 6 6-6"/></svg>
+                    </button>
+                    <button type="button" className="empty" tabIndex={-1}></button>
+                  </div>
+                  <div className="dpad-meta">
+                    <small>No accidental drags while scrolling on phones.</small>
+                    <label style={{ marginTop: 0 }}>
+                      Step size
+                      <select id="mv-step" defaultValue="0.06">
+                        <option value="0.02">Fine</option>
+                        <option value="0.06">Normal</option>
+                        <option value="0.14">Large</option>
+                      </select>
+                    </label>
+                  </div>
+                </div>
+
+                <div className="slider-head"><span>Zoom</span><span className="slider-val" id="val-zoom">1.00×</span></div>
+                <input type="range" id="zoom" min="1" max="3" step="0.01" defaultValue="1" />
 
                 <label>
                   Background remover mode
                   <select id="bgmode" defaultValue="ai">
-                    <option value="ai">Portrait AI (on-device, best for people)</option>
+                    <option value="ai">Portrait AI (on-device)</option>
                     <option value="smart">Smart plain wall remover</option>
-                    <option value="chroma">Solid color key (green/blue/flat)</option>
+                    <option value="chroma">Solid color key</option>
                   </select>
                 </label>
 
@@ -84,7 +154,7 @@ export default function Page() {
                   <button type="button" className="swatch" data-bg="#38bdf8" title="Sky Blue" style={{ background: '#38bdf8' }}></button>
                   <button type="button" className="swatch" data-bg="#e2e8f0" title="Light Gray" style={{ background: '#e2e8f0' }}></button>
                   <button type="button" className="swatch" data-bg="#fef3c7" title="Cream" style={{ background: '#fef3c7' }}></button>
-                  <span className="swatch custom-color" title="Custom background color">
+                  <span className="swatch custom-color" title="Custom color">
                     <input type="color" id="bgcustom" defaultValue="#2563eb" aria-label="Custom background color" />
                   </span>
                 </div>
@@ -109,7 +179,7 @@ export default function Page() {
                 <div className="slider-head"><span>Sensitivity</span><span className="slider-val" id="val-tol">45</span></div>
                 <input type="range" id="tol" min="10" max="120" defaultValue="45" />
 
-                <div className="slider-head"><span>Edge smoothness (feather)</span><span className="slider-val" id="val-feather">2</span></div>
+                <div className="slider-head"><span>Edge smoothness</span><span className="slider-val" id="val-feather">2</span></div>
                 <input type="range" id="feather" min="0" max="8" step="1" defaultValue="2" />
 
                 <div className="slider-head"><span>Edge shrink / expand</span><span className="slider-val" id="val-choke">0</span></div>
@@ -117,11 +187,8 @@ export default function Page() {
 
                 <label className="inline-check">
                   <input type="checkbox" id="defringe" defaultChecked />
-                  Remove color halo on hair &amp; edges
+                  Remove halo on hair &amp; edges
                 </label>
-
-                <div className="slider-head"><span>Zoom</span><span className="slider-val" id="val-zoom">1.00×</span></div>
-                <input type="range" id="zoom" min="1" max="3" step="0.01" defaultValue="1" />
 
                 <div className="grid-2">
                   <div>
@@ -153,21 +220,29 @@ export default function Page() {
                   <input type="text" id="label" placeholder="Optional label" />
                 </label>
 
-                <label style={{ marginTop: '12px' }}>Face guide (hold preview to see original)</label>
+                <label style={{ marginTop: '10px' }}>Face guide (hold to see original)</label>
                 <div className="prev-wrap">
                   <canvas id="prev"></canvas>
                 </div>
 
                 <div className="row" style={{ marginTop: '10px', gap: '6px' }}>
-                  <button id="cutout" className="blue sm" type="button">Save cut-out PNG</button>
-                  <button id="auto" className="sm" type="button">Auto enhance</button>
-                  <button id="all" className="sm" type="button">Apply to all</button>
-                  <button id="rot" className="sm" type="button">Rotate 90°</button>
-                  <button id="flip" className="sm" type="button">Flip H</button>
+                  <button id="cutout" className="blue sm" type="button">Cut-out PNG</button>
+                  <button id="auto" className="sm" type="button">Auto fix</button>
+                  <button id="all" className="sm" type="button">Apply all</button>
+                  <button id="rot" className="sm icon-only" type="button" title="Rotate 90°" aria-label="Rotate">
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><path d="M21 12a9 9 0 1 1-9-9c2.52 0 4.93 1 6.74 2.74L21 8"/><path d="M21 3v5h-5"/></svg>
+                  </button>
+                  <button id="flip" className="sm icon-only" type="button" title="Flip horizontal" aria-label="Flip">
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><path d="M8 3H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h3M16 3h3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-3M12 20v2M12 14v2M12 8v2M12 2v2"/></svg>
+                  </button>
                   <button id="bw" className="sm" type="button">B&amp;W</button>
-                  <button id="dup" className="sm" type="button">Duplicate</button>
+                  <button id="dup" className="sm icon-only" type="button" title="Duplicate photo" aria-label="Duplicate">
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+                  </button>
                   <button id="reset" className="sm" type="button">Reset</button>
-                  <button id="del" className="sm danger" type="button">Remove</button>
+                  <button id="del" className="sm danger icon-only" type="button" title="Remove photo" aria-label="Remove">
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><path d="M3 6h18M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/></svg>
+                  </button>
                 </div>
               </details>
             </div>
@@ -179,9 +254,9 @@ export default function Page() {
                 <label>
                   Unit
                   <select id="unit" defaultValue="in">
-                    <option value="in">Inches</option>
-                    <option value="cm">Centimeters</option>
-                    <option value="mm">Millimeters</option>
+                    <option value="in">Inches (in)</option>
+                    <option value="cm">Centimeters (cm)</option>
+                    <option value="mm">Millimeters (mm)</option>
                   </select>
                 </label>
                 <label>
@@ -194,16 +269,41 @@ export default function Page() {
                 </label>
               </div>
               <p id="dims" style={{ fontSize: '12px', color: 'var(--mute)', margin: '6px 0 0' }}></p>
-              <label>Template<select id="tpl"></select></label>
-              <div id="custom" className="grid-2" hidden>
-                <label>Width<input type="number" id="cw" defaultValue="1.5" step="any" /></label>
-                <label>Height<input type="number" id="ch" defaultValue="1.5" step="any" /></label>
+
+              <div className="grid-2">
+                <label>
+                  Template
+                  <select id="tpl"></select>
+                </label>
+                <label>
+                  Quantity (0 = fill page)
+                  <input type="number" id="tqty" defaultValue="0" min="0" max="200" />
+                </label>
               </div>
+
+              <div id="custom" className="grid-2" hidden>
+                <label>
+                  Width
+                  <div className="unit-input">
+                    <input type="number" id="cw" defaultValue="1.5" step="any" />
+                    <span className="unit-tag" data-unit-label>in</span>
+                  </div>
+                </label>
+                <label>
+                  Height
+                  <div className="unit-input">
+                    <input type="number" id="ch" defaultValue="1.5" step="any" />
+                    <span className="unit-tag" data-unit-label>in</span>
+                  </div>
+                </label>
+              </div>
+
               <div id="mix" className="grid-3" hidden>
                 <label>2x2 qty<input type="number" id="m2" defaultValue="4" min="0" max="50" /></label>
                 <label>1x1 qty<input type="number" id="m1" defaultValue="6" min="0" max="50" /></label>
                 <label>Passport<input type="number" id="mp" defaultValue="0" min="0" max="50" /></label>
               </div>
+
               <label>Paper<select id="paper"></select></label>
               <div className="grid-2">
                 <label>
@@ -216,7 +316,10 @@ export default function Page() {
                 </label>
                 <label>
                   Margin (auto if blank)
-                  <input type="number" id="mar" min="0" step="any" placeholder="Auto" />
+                  <div className="unit-input">
+                    <input type="number" id="mar" min="0" step="any" placeholder="Auto" />
+                    <span className="unit-tag" data-unit-label>in</span>
+                  </div>
                 </label>
               </div>
               <label>
@@ -242,7 +345,7 @@ export default function Page() {
                   <option value="sticker_waterproof">Sticker A4 (waterproof)</option>
                   <option value="sticker_vinyl_matte">Sticker A4 (vinyl matte)</option>
                   <option value="sticker_vinyl_clear">Sticker A4 (vinyl transparent)</option>
-                  <option value="document">Document bond paper (70 GSM)</option>
+                  <option value="document">Bond paper (Short / A4 / Long)</option>
                 </select>
               </label>
             </details>
@@ -255,7 +358,10 @@ export default function Page() {
                 <button id="docx" type="button" style={{ flex: 1 }}>Word</button>
                 <button id="png" type="button">PNG</button>
                 <button id="jpg" type="button">JPG</button>
-                <button id="print" className="blue" type="button" style={{ flex: '1 1 100%' }}>Print layout</button>
+                <button id="print" className="blue" type="button" style={{ flex: '1 1 100%' }}>
+                  <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><path d="M6 9V2h12v7M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8"/></svg>
+                  Print layout
+                </button>
               </div>
               <label>
                 Export quality
@@ -269,8 +375,6 @@ export default function Page() {
             <details className="section-card">
               <summary>Tools &amp; project</summary>
               <div className="row" style={{ gap: '6px' }}>
-                <button id="undo" className="sm" type="button">Undo</button>
-                <button id="redo" className="sm" type="button">Redo</button>
                 <button id="zip" className="sm" type="button">ZIP singles</button>
                 <button id="cal" className="sm" type="button">1-in test page</button>
                 <button id="psave" className="sm" type="button">Save project</button>
@@ -280,7 +384,7 @@ export default function Page() {
             </details>
           </div>
 
-          {/* TAB 2: DOCUMENTS & SERVICES */}
+          {/* TAB 2: DOCUMENTS & SERVICES (Print, Scan, Photocopy, Laminate) */}
           <div className="tab-panel" id="panel-docs" role="tabpanel" hidden>
             <div className="dropzone" id="doc-drop" role="button" tabIndex={0}>
               <strong>Add multiple documents</strong>
@@ -288,6 +392,7 @@ export default function Page() {
             </div>
             <input type="file" id="doc" accept=".pdf,.docx,.txt,.md,.csv,image/*" multiple hidden />
             <button className="blue" id="add-doc-btn" type="button" style={{ width: '100%' }}>
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2"><path d="M12 5v14M5 12h14"/></svg>
               Choose documents
             </button>
 
@@ -296,8 +401,9 @@ export default function Page() {
               <label>
                 Service / paper type
                 <select id="dk" defaultValue="document">
-                  <option value="document">Document print (70 GSM bond)</option>
+                  <option value="document">Print (Bond paper Short / A4 / Long)</option>
                   <option value="photocopy">Photocopy (Xerox)</option>
+                  <option value="scan">Scan (digital copy)</option>
                   <option value="photo">Photo paper (glossy/matte)</option>
                   <option value="sticker_regular">Sticker A4 (regular)</option>
                   <option value="sticker_waterproof">Sticker A4 (waterproof)</option>
@@ -316,46 +422,58 @@ export default function Page() {
               </div>
             </details>
 
-            <details className="section-card">
-              <summary>Add shop service (ID, binding, tarp)</summary>
+            <details className="section-card" open>
+              <summary>Quick add service or package</summary>
               <label>
-                Select service
-                <select id="svc-type">
-                  <option value="id_1x1">ID Package: 1x1 (8 pcs) — ₱30</option>
-                  <option value="id_2x2">ID Package: 2x2 (6 pcs) — ₱30</option>
-                  <option value="id_passport">ID Package: Passport (6 pcs) — ₱30</option>
-                  <option value="lam_short">Lamination: Short — ₱50/sheet</option>
-                  <option value="lam_a4">Lamination: A4 — ₱50/sheet</option>
-                  <option value="lam_long">Lamination: Long — ₱60/sheet</option>
-                  <option value="pvc_single">PVC ID Card (single-sided) — ₱50</option>
-                  <option value="pvc_double">PVC ID Card (double-sided) — ₱75</option>
-                  <option value="tarp">Tarpaulin (sq ft, min ₱300) — ₱30/sq ft</option>
-                  <option value="bind_s60">Coil Binding: Short ≤60 pgs — ₱35</option>
-                  <option value="bind_l60">Coil Binding: Long ≤60 pgs — ₱40</option>
-                  <option value="bind_s100">Coil Binding: Short ≤100 pgs — ₱40</option>
-                  <option value="bind_l100">Coil Binding: Long ≤100 pgs — ₱45</option>
-                  <option value="bind_s120">Coil Binding: Short ≤120 pgs — ₱45</option>
-                  <option value="bind_l120">Coil Binding: Long ≤120 pgs — ₱50</option>
-                </select>
+                Select service (Print · Scan · Photocopy · Laminate)
+                <select id="svc-type"></select>
               </label>
               <label>
-                Quantity (or sq ft for tarpaulin)
+                Quantity
                 <input type="number" id="svc-qty" defaultValue="1" min="1" step="1" />
               </label>
               <button id="svc-add" className="p sm" type="button" style={{ marginTop: '10px', width: '100%' }}>
-                Add service to estimate
+                Add to estimate
               </button>
+            </details>
+
+            <details className="section-card">
+              <summary>Create custom package</summary>
+              <label>
+                Package name
+                <input type="text" id="cp-name" placeholder="e.g. Rush ID Combo" />
+              </label>
+              <div className="grid-2">
+                <label>
+                  Price (₱)
+                  <input type="number" id="cp-price" defaultValue="40" min="0" step="1" />
+                </label>
+                <label>
+                  Unit
+                  <input type="text" id="cp-unit" defaultValue="package" placeholder="package / set" />
+                </label>
+              </div>
+              <button id="cp-add" className="blue sm" type="button" style={{ marginTop: '8px', width: '100%' }}>
+                Save custom package
+              </button>
+              <div id="cp-list" style={{ marginTop: '8px' }}></div>
             </details>
           </div>
 
-          {/* TAB 3: RECEIPT & EDITABLE 2026 PH CONFIG */}
+          {/* TAB 3: RECEIPT & EASY PRICE CUSTOMIZATION */}
           <div className="tab-panel" id="panel-rates" role="tabpanel" hidden>
             <details className="section-card" open>
               <summary>Simple receipt (PHP ₱)</summary>
-              <label>
-                Shop name
-                <input type="text" id="shop" defaultValue="Print Shop" />
-              </label>
+              <div className="grid-2">
+                <label>
+                  Shop name
+                  <input type="text" id="shop" defaultValue="Print Shop" />
+                </label>
+                <label>
+                  Receipt footer
+                  <input type="text" id="shop-footer" defaultValue="Thank you for printing with us!" />
+                </label>
+              </div>
               <div style={{ marginTop: '10px' }}>
                 <pre id="receipt" className="receipt-box" hidden></pre>
                 <p id="receipt-empty" style={{ fontSize: '12.5px', color: 'var(--mute)', margin: '4px 0' }}>
@@ -364,20 +482,28 @@ export default function Page() {
               </div>
               <div className="row" style={{ marginTop: '10px', gap: '6px' }}>
                 <button className="p" id="rpdf" type="button" style={{ flex: 1 }}>Save PDF</button>
-                <button id="rcopy" type="button">Copy text</button>
+                <button id="rcopy" type="button">Copy</button>
+                <button id="open-pricelist" type="button" className="blue" style={{ flex: '1 1 100%' }}>
+                  View clean price list
+                </button>
+              </div>
+            </details>
+
+            <details className="section-card" open>
+              <summary>Customize prices (easy editor)</summary>
+              <div id="visual-rates"></div>
+              <div className="row" style={{ marginTop: '10px', gap: '6px' }}>
+                <button id="rates-save" className="blue sm" type="button" style={{ flex: 1 }}>Save prices</button>
+                <button id="cfg-reset" className="sm" type="button">Reset defaults</button>
               </div>
             </details>
 
             <details className="section-card">
-              <summary>Edit 2026 PH price rules (JSON)</summary>
-              <p style={{ fontSize: '11.5px', color: 'var(--mute)', margin: '4px 0' }}>
-                Edit any rate below (rounded up to nearest ₱1 by default). Changes apply immediately and save in your browser.
-              </p>
+              <summary>Advanced JSON config</summary>
               <textarea id="cfg-json" className="config-editor" spellCheck={false} aria-label="Pricing configuration JSON"></textarea>
-              <div className="row" style={{ marginTop: '8px', gap: '6px' }}>
-                <button id="cfg-apply" className="blue sm" type="button" style={{ flex: 1 }}>Apply JSON</button>
-                <button id="cfg-reset" className="sm" type="button">Reset 2026 PH</button>
-              </div>
+              <button id="cfg-apply" className="sm" type="button" style={{ marginTop: '8px', width: '100%' }}>
+                Apply JSON
+              </button>
             </details>
           </div>
         </aside>
@@ -395,12 +521,28 @@ export default function Page() {
               <div className="summary-actions">
                 <label htmlFor="doc" className="btn blue sm">Add docs</label>
                 <button id="jump-receipt" className="sm" type="button">Receipt</button>
+                <button id="stage-pricelist" className="sm" type="button">Prices</button>
                 <button id="pin" className="sm" type="button" aria-pressed="false">Pin</button>
               </div>
             </div>
             <div className="summary-chips" id="summary-chips"></div>
             <div className="progress-bar" id="busy-bar" hidden><div></div></div>
           </div>
+
+          {/* Direct Quick Print Dropzone (print without saving) */}
+          <div className="quick-print-zone" id="quick-print-drop" role="button" tabIndex={0}>
+            <div className="quick-print-info">
+              <div className="quick-print-icon" aria-hidden="true">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><path d="M6 9V2h12v7M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8"/></svg>
+              </div>
+              <div>
+                <strong>Quick Print (drop without saving)</strong>
+                <span>Drop any PDF or image here to send straight to your printer</span>
+              </div>
+            </div>
+            <span className="btn sm">Choose file</span>
+          </div>
+          <input type="file" id="quick-print-file" accept=".pdf,image/*" hidden />
 
           {/* Multi-Document Individual Pricing Queue */}
           <div className="docs-grid" id="docs-list"></div>
@@ -413,7 +555,7 @@ export default function Page() {
 
           <div className="empty-state" id="stage-empty">
             <strong>Your workspace is ready</strong>
-            <span>Add ID photos to build printable sheets (charged per sheet size, e.g. 20 ID pics on 1 A4 = ₱35), or add PDF, DOCX, images, and text files for instant previews.</span>
+            <span>Add ID photos (multiple people with different templates &amp; quantities supported), drop docs for instant preview &amp; pricing, or use Quick Print above.</span>
           </div>
         </section>
       </div>
@@ -441,7 +583,9 @@ export default function Page() {
             <div className="row" style={{ gap: '6px', alignItems: 'center' }}>
               <span className="chip blue" id="pm-badge">Page 1</span>
               <span className="chip green" id="pm-price">₱0.00</span>
-              <button id="pm-close" className="sm" type="button" aria-label="Close preview">Close</button>
+              <button id="pm-close" className="sm icon-only" type="button" aria-label="Close preview">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2"><path d="M18 6 6 18M6 6l12 12"/></svg>
+              </button>
             </div>
           </div>
           <div className="modal-body" id="pm-body"></div>
@@ -455,6 +599,22 @@ export default function Page() {
         </div>
       </div>
 
+      {/* Clean Customer-Ready Price List Modal */}
+      <div className="modal-backdrop" id="pricelist-modal" hidden role="dialog" aria-modal="true" aria-labelledby="pl-title">
+        <div className="modal-card" style={{ width: 'min(680px, 100%)' }}>
+          <div className="modal-head">
+            <div style={{ minWidth: 0 }}>
+              <h3 id="pl-title">Price List</h3>
+              <span id="pl-sub" style={{ fontSize: '12px', color: 'var(--mute)' }}>Print · Scan · Photocopy · Laminate</span>
+            </div>
+            <button id="pl-close" className="sm icon-only" type="button" aria-label="Close price list">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2"><path d="M18 6 6 18M6 6l12 12"/></svg>
+            </button>
+          </div>
+          <div className="modal-body" id="pl-body" style={{ alignItems: 'stretch' }}></div>
+        </div>
+      </div>
+
       {/* Drag & Drop Overlay */}
       <div className="drag-overlay" id="drag-overlay" hidden>
         Drop photos or documents to add them
@@ -463,8 +623,9 @@ export default function Page() {
       {/* Toast Container */}
       <div id="toast-wrap" aria-live="polite"></div>
 
-      {/* Print Area */}
+      {/* Print Areas */}
       <div id="printArea"></div>
+      <iframe id="quickPrintFrame" title="Quick print frame"></iframe>
       <style id="pageCss" />
     </>
   );
